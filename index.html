@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carvalho E Pereira Advogados – Manaus, AM</title>
+  <meta name="description" content="Carvalho E Pereira Advogados – Escritório de advocacia em Manaus com 15 anos de experiência e atuação nacional." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --v900: #0d1a0c;
+      --v800: #1C2B1A;
+      --v700: #243d22;
+      --v600: #2e5228;
+      --v500: #3a6b33;
+      --v400: #4a8c42;
+      --v300: #72b869;
+      --v200: #9ed494;
+      --v100: #c6eac1;
+      --ambar: #D4A843;
+      --ambar-dim: rgba(212,168,67,0.15);
+      --offwhite: #F5F0EB;
+      --text-body: rgba(245,240,235,0.82);
+      --text-muted: rgba(245,240,235,0.50);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--v800);
+      color: var(--offwhite);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 200;
+      background: rgba(13,26,12,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(114,184,105,0.2);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw; height: 72px;
+    }
+    .nav-logo img { height: 44px; display: block; }
+    .nav-links { display: flex; gap: 2.8rem; list-style: none; }
+    .nav-links a {
+      color: var(--text-body); text-decoration: none;
+      font-size: .72rem; font-weight: 600;
+      letter-spacing: .18em; text-transform: uppercase;
+      transition: color .25s; position: relative; padding-bottom: 3px;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px; background: var(--v200); transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--v200); }
+    .nav-links a:hover::after { width: 100%; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--offwhite); }
+
+    /* ── HERO ── */
+    #inicio {
+      min-height: 100vh; display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 140px 6vw 100px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 90% 70% at 75% 30%, rgba(74,140,66,0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 80% at 5% 90%, rgba(58,107,51,0.1) 0%, transparent 55%),
+        linear-gradient(150deg, var(--v900) 0%, #0a130a 100%);
+    }
+    .hero-bg::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(114,184,105,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(114,184,105,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; top: 0; right: 22vw;
+      width: 1px; height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(114,184,105,0.2) 30%, rgba(114,184,105,0.2) 70%, transparent);
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 780px; }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: .7rem;
+      margin-bottom: 2.2rem;
+      opacity: 0; animation: fadeUp .7s .15s forwards;
+    }
+    .eyebrow-line { width: 32px; height: 1px; background: var(--v300); flex-shrink: 0; }
+    .eyebrow-text {
+      font-size: .68rem; font-weight: 700;
+      letter-spacing: .25em; text-transform: uppercase; color: var(--v300);
+    }
+
+    .hero-h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(3rem, 6.5vw, 6rem);
+      font-weight: 700; line-height: 1.0; text-transform: uppercase;
+      color: var(--offwhite);
+      opacity: 0; animation: fadeUp .7s .3s forwards;
+    }
+    /* palavra de destaque — verde claro, letra cheia */
+    .hero-h1 .destaque {
+      color: var(--v200);
+    }
+
+    .hero-sub {
+      margin-top: 2rem; font-size: .98rem; font-weight: 300;
+      line-height: 1.9; color: var(--text-body); max-width: 520px;
+      opacity: 0; animation: fadeUp .7s .45s forwards;
+    }
+    .hero-sub strong { color: var(--offwhite); font-weight: 600; }
+
+    .hero-badges {
+      display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.5rem;
+      opacity: 0; animation: fadeUp .7s .6s forwards;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(74,140,66,0.15); border: 1px solid rgba(74,140,66,0.35);
+      border-radius: 2px; padding: .4rem .9rem;
+      font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--v300);
+    }
+    .badge::before { content: '✓'; color: var(--v200); }
+
+    .hero-ctas {
+      display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2.8rem;
+      opacity: 0; animation: fadeUp .7s .75s forwards;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: .9rem 2.2rem; border-radius: 2px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .72rem; font-weight: 700;
+      letter-spacing: .15em; text-transform: uppercase;
+      text-decoration: none; transition: all .25s; cursor: pointer; border: none;
+    }
+    .btn-gold {
+      background: var(--ambar); color: var(--v900);
+      box-shadow: 0 4px 24px rgba(212,168,67,0.28);
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(212,168,67,0.42); }
+    .btn-ghost {
+      background: transparent; color: var(--offwhite);
+      border: 1px solid rgba(245,240,235,0.22);
+    }
+    .btn-ghost:hover { border-color: var(--v300); color: var(--v200); transform: translateY(-2px); }
+
+    .hero-deco {
+      position: absolute; right: 6vw; top: 50%; transform: translateY(-50%);
+      opacity: 0; animation: fadeIn 1.2s 1s forwards;
+    }
+    .deco-num {
+      font-family: 'Oswald', sans-serif; font-size: 9rem; font-weight: 700;
+      color: rgba(74,140,66,0.07); line-height: 1;
+      writing-mode: vertical-rl; letter-spacing: .05em;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 110px 6vw; }
+    .section-header { margin-bottom: 3.5rem; }
+    .section-eyebrow { display: inline-flex; align-items: center; gap: .6rem; margin-bottom: 1rem; }
+    .section-eyebrow .eyebrow-line { width: 24px; height: 1px; background: var(--v300); }
+    .section-eyebrow span {
+      font-size: .68rem; font-weight: 700;
+      letter-spacing: .22em; text-transform: uppercase; color: var(--v300);
+    }
+    h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 600; text-transform: uppercase; line-height: 1.1;
+      color: var(--offwhite);
+    }
+
+    /* ── SOBRE ── */
+    #sobre { background: var(--offwhite); }
+    #sobre h2 { color: var(--v800); }
+    #sobre .section-eyebrow .eyebrow-line { background: var(--v500); }
+    #sobre .section-eyebrow span { color: var(--v500); }
+
+    .sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+
+    .sobre-text p {
+      font-size: .97rem; font-weight: 300;
+      line-height: 1.95; color: rgba(28,43,26,0.75);
+      margin-bottom: 1.3rem;
+    }
+    .sobre-text p:last-child { margin-bottom: 0; }
+    .sobre-text strong { font-weight: 700; color: var(--v700); }
+
+    /* estados discretos */
+    .estados-list {
+      margin-top: 2rem;
+      display: flex; flex-wrap: wrap; gap: .5rem;
+    }
+    .estado-tag {
+      background: rgba(46,82,40,0.08);
+      border: 1px solid rgba(46,82,40,0.2);
+      border-radius: 2px;
+      padding: .28rem .7rem;
+      font-size: .68rem; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--v600);
+    }
+
+    .sobre-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .stat-card {
+      background: var(--v800); padding: 2.2rem 1.8rem; border-radius: 3px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .stat-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: var(--ambar);
+    }
+    .stat-num {
+      font-family: 'Oswald', sans-serif; font-size: 2.4rem; font-weight: 700;
+      color: var(--ambar); line-height: 1;
+    }
+    .stat-label {
+      font-size: .65rem; font-weight: 600;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: rgba(245,240,235,0.50); margin-top: .6rem; line-height: 1.4;
+    }
+
+    /* ── ÁREAS ── */
+    #areas { background: var(--v900); }
+
+    .areas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.2rem; }
+    .area-card {
+      background: var(--v800); border: 1px solid rgba(74,140,66,0.15);
+      border-radius: 3px; padding: 2rem 1.8rem;
+      position: relative; overflow: hidden;
+      transition: transform .3s, border-color .3s, background .3s;
+    }
+    .area-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--v400), var(--v200));
+      transform: scaleX(0); transform-origin: left; transition: transform .35s;
+    }
+    .area-card:hover { transform: translateY(-5px); border-color: rgba(74,140,66,0.4); background: var(--v700); }
+    .area-card:hover::after { transform: scaleX(1); }
+    .area-icon {
+      width: 42px; height: 42px; background: rgba(74,140,66,0.15); border-radius: 2px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 1.2rem;
+    }
+    .area-title {
+      font-family: 'Oswald', sans-serif; font-size: 1.05rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: .06em;
+      color: var(--offwhite); margin-bottom: .6rem;
+    }
+    .area-desc { font-size: .85rem; font-weight: 300; line-height: 1.75; color: var(--text-muted); }
+
+    /* ── CONTATO ── */
+    #contato { background: var(--v800); }
+    .contato-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+    .contato-info p { font-size: .97rem; font-weight: 300; line-height: 1.9; color: var(--text-body); margin-bottom: 2.5rem; }
+
+    .info-item {
+      display: flex; align-items: flex-start; gap: 1.2rem;
+      margin-bottom: 1.8rem; padding-bottom: 1.8rem;
+      border-bottom: 1px solid rgba(74,140,66,0.15);
+    }
+    .info-item:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .info-icon {
+      width: 46px; height: 46px; flex-shrink: 0;
+      background: rgba(74,140,66,0.1); border: 1px solid rgba(74,140,66,0.25);
+      border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .info-text { font-size: .93rem; font-weight: 300; line-height: 1.7; color: var(--text-body); }
+    .info-label { display: block; font-size: .65rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--ambar); margin-bottom: .3rem; }
+
+    .contato-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: .45rem; }
+    .form-group label { font-size: .68rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--v300); }
+    .form-group input, .form-group textarea, .form-group select {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(74,140,66,0.25);
+      border-radius: 2px; padding: .85rem 1.1rem;
+      color: var(--offwhite); font-family: 'Montserrat', sans-serif;
+      font-size: .9rem; font-weight: 300; transition: border-color .2s, background .2s;
+      outline: none; resize: vertical;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--v300); background: rgba(255,255,255,0.06);
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(245,240,235,0.28); }
+    .form-group select option { background: var(--v800); }
+    .form-group textarea { min-height: 130px; }
+    .form-note { font-size: .75rem; font-weight: 300; color: var(--text-muted); line-height: 1.6; }
+    .form-success {
+      display: none; background: rgba(74,140,66,0.1); border: 1px solid rgba(74,140,66,0.35);
+      border-radius: 2px; padding: 1.8rem; text-align: center;
+      color: var(--v300); font-size: .95rem; font-weight: 500; line-height: 1.7;
+    }
+
+    /* ── FOOTER ── */
+    footer { background: var(--v900); padding: 3.5rem 6vw; border-top: 1px solid rgba(74,140,66,0.18); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem; }
+    footer img { height: 42px; }
+    .footer-text { font-size: .78rem; font-weight: 300; color: rgba(245,240,235,0.32); line-height: 1.8; text-align: center; }
+    .footer-note { font-size: .7rem; color: rgba(245,240,235,0.2); letter-spacing: .06em; }
+
+    /* ── WPP FLOAT ── */
+    .wa-float {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 300;
+      width: 58px; height: 58px; background: #25D366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 24px rgba(37,211,102,0.4); text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,0.55); }
+    .wa-float svg { width: 28px; height: 28px; fill: #fff; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s, transform .7s; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay { transition-delay: .18s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-deco { display: none; }
+      .sobre-grid, .contato-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 72px; left: 0; width: 100%; background: var(--v900); padding: 1.5rem 6vw; gap: 1.4rem; border-bottom: 1px solid rgba(74,140,66,0.2); }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .sobre-stats { grid-template-columns: 1fr 1fr; }
+      .footer-inner { flex-direction: column; align-items: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#inicio"><img src="logo.png" alt="Carvalho E Pereira Advogados" /></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#areas">Áreas de Atuação</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Escritório de Advocacia — Manaus, AM</span>
+    </div>
+    <h1 class="hero-h1">
+      Seu direito,<br>nossa <span class="destaque">missão</span>
+    </h1>
+    <p class="hero-sub">
+      Há <strong>15 anos</strong> defendendo os interesses de pessoas e empresas
+      com rigor técnico, ética e dedicação total a cada caso.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">15 Anos de Experiência</span>
+      <span class="badge">Atuação Nacional</span>
+      <span class="badge">8 Áreas de Atuação</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="https://wa.me/5592988311993" target="_blank" class="btn btn-gold">Falar pelo WhatsApp</a>
+      <a href="#areas" class="btn btn-ghost">Ver áreas de atuação ↓</a>
+    </div>
+  </div>
+  <div class="hero-deco" aria-hidden="true">
+    <div class="deco-num">XV</div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="section-header reveal">
+    <div class="section-eyebrow"><div class="eyebrow-line"></div><span>Quem Somos</span></div>
+    <h2>Carvalho E Pereira<br>Advogados</h2>
+  </div>
+  <div class="sobre-grid">
+    <div class="sobre-text reveal">
+      <p>
+        Fundado há <strong>15 anos</strong>, o escritório Carvalho E Pereira Advogados
+        consolidou-se como referência jurídica em Manaus pela solidez técnica,
+        pelo atendimento próximo e pela conduta ética que orienta cada atuação.
+      </p>
+      <p>
+        Atendemos pessoas físicas e empresas nas mais diversas frentes do Direito,
+        sempre com dedicação integral a cada caso. Nossa equipe entende que por trás
+        de cada processo há uma história, uma família ou um negócio que merece
+        a melhor defesa possível.
+      </p>
+      <p>
+        Com sede em <strong>Manaus – AM</strong> e presença em todo o território nacional,
+        estamos onde nossos clientes precisam, oferecendo assessoria jurídica completa
+        com a agilidade e a seriedade que cada situação exige.
+      </p>
+      <div class="estados-list">
+        <span class="estado-tag">Amazonas</span>
+        <span class="estado-tag">São Paulo</span>
+        <span class="estado-tag">Rio de Janeiro</span>
+        <span class="estado-tag">Minas Gerais</span>
+        <span class="estado-tag">Santa Catarina</span>
+        <span class="estado-tag">Piauí</span>
+        <span class="estado-tag">Goiás</span>
+      </div>
+    </div>
+    <div class="sobre-stats reveal reveal-delay">
+      <div class="stat-card">
+        <div class="stat-num">15</div>
+        <div class="stat-label">Anos de Atuação</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Áreas de Prática</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="font-size:1.6rem;line-height:1.15;">Nacional</div>
+        <div class="stat-label">Atuação em Todo o Brasil</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="font-size:1.55rem;line-height:1.15;">Manaus</div>
+        <div class="stat-label">Sede no Amazonas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÁREAS -->
+<section id="areas">
+  <div class="section-header reveal">
+    <div class="section-eyebrow"><div class="eyebrow-line"></div><span>Nossa Atuação</span></div>
+    <h2>Áreas de Prática</h2>
+  </div>
+  <div class="areas-grid reveal">
+    <div class="area-card"><div class="area-icon">⚖️</div><div class="area-title">Direito Civil</div><div class="area-desc">Ações indenizatórias, responsabilidade civil, família, sucessões, posse e propriedade.</div></div>
+    <div class="area-card"><div class="area-icon">📄</div><div class="area-title">Contratos</div><div class="area-desc">Elaboração, revisão e assessoria em contratos empresariais e particulares, prevenindo litígios e assegurando seus interesses.</div></div>
+    <div class="area-card"><div class="area-icon">🏭</div><div class="area-title">Direito do Trabalho</div><div class="area-desc">Defesa de empregados e empregadores em reclamações trabalhistas, rescisões, acordos e negociações.</div></div>
+    <div class="area-card"><div class="area-icon">🔒</div><div class="area-title">Direito Penal</div><div class="area-desc">Defesa criminal em todas as fases processuais, com atuação estratégica para garantir seus direitos constitucionais.</div></div>
+    <div class="area-card"><div class="area-icon">🏛️</div><div class="area-title">Tribunal do Júri</div><div class="area-desc">Defesa especializada em crimes dolosos contra a vida, com ampla experiência em sustentações orais perante o Conselho de Sentença.</div></div>
+    <div class="area-card"><div class="area-icon">🛡️</div><div class="area-title">Direito Previdenciário</div><div class="area-desc">Concessão e revisão de benefícios do INSS, aposentadorias, auxílios e demais direitos previdenciários.</div></div>
+    <div class="area-card"><div class="area-icon">🛒</div><div class="area-title">Direito do Consumidor</div><div class="area-desc">Defesa em conflitos de consumo: atrasos na entrega, cobranças indevidas, vícios de produto, falhas em serviços e negativações indevidas.</div></div>
+    <div class="area-card"><div class="area-icon">🏠</div><div class="area-title">Leilão de Imóveis</div><div class="area-desc">Assessoria jurídica completa na aquisição de imóveis em leilão judicial e extrajudicial: análise de riscos, arrematação e regularização.</div></div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="section-header reveal">
+    <div class="section-eyebrow"><div class="eyebrow-line"></div><span>Fale Conosco</span></div>
+    <h2>Entre em Contato</h2>
+  </div>
+  <div class="contato-grid">
+    <div class="contato-info reveal">
+      <p>Estamos prontos para ouvir o seu caso e orientá-lo da melhor forma. Entre em contato e agende sua consulta.</p>
+      <div class="info-item">
+        <div class="info-icon">📱</div>
+        <div class="info-text"><span class="info-label">Telefone · WhatsApp</span>(92) 98831-1993</div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div class="info-text">
+          <span class="info-label">Sede — Manaus, AM</span>
+          Rua Floriano Peixoto, 215 – Sala 313<br>Centro, Manaus – AM
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div class="info-text"><span class="info-label">Atendimento</span>Segunda a Sexta, das 9h às 17h</div>
+      </div>
+      <a href="https://wa.me/5592988311993" target="_blank" class="btn btn-gold" style="margin-top:1.5rem;">Falar pelo WhatsApp</a>
+    </div>
+    <div class="reveal reveal-delay">
+      <form class="contato-form" id="contactForm" onsubmit="enviarWpp(event)">
+        <div class="form-group"><label>Seu nome</label><input type="text" id="fNome" placeholder="Como podemos chamá-lo?" required /></div>
+        <div class="form-group">
+          <label>Área de interesse</label>
+          <select id="fArea">
+            <option value="">Selecione uma área</option>
+            <option>Direito Civil</option><option>Contratos</option>
+            <option>Direito do Trabalho</option><option>Direito Penal</option>
+            <option>Tribunal do Júri</option><option>Direito Previdenciário</option>
+            <option>Direito do Consumidor</option><option>Leilão de Imóveis</option>
+            <option>Outro / Não sei</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Mensagem</label><textarea id="fMsg" placeholder="Descreva brevemente sua situação..." required></textarea></div>
+        <p class="form-note">Ao enviar, você será direcionado ao WhatsApp para continuar o atendimento.</p>
+        <button type="submit" class="btn btn-gold" style="align-self:flex-start;">Enviar pelo WhatsApp →</button>
+      </form>
+      <div class="form-success" id="formSuccess">✅ Mensagem preparada!<br>Você será redirecionado ao WhatsApp agora.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <img src="logo.png" alt="Carvalho E Pereira Advogados" />
+    <div class="footer-text">
+      © 2025 Carvalho E Pereira Advogados. Todos os direitos reservados.<br>
+      Sede: Rua Floriano Peixoto, 215 – Sala 313, Centro, Manaus – AM
+    </div>
+    <div class="footer-note">Este site tem caráter meramente informativo.</div>
+  </div>
+</footer>
+
+<!-- WPP FLOAT -->
+<a class="wa-float" href="https://wa.me/5592988311993" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+  const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  function enviarWpp(e) {
+    e.preventDefault();
+    const nome = document.getElementById('fNome').value;
+    const area = document.getElementById('fArea').value || 'Não informada';
+    const msg  = document.getElementById('fMsg').value;
+    const txt  = `Olá! Meu nome é *${nome}*.\nÁrea de interesse: *${area}*\n\n${msg}`;
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+    setTimeout(() => window.open('https://wa.me/5592988311993?text=' + encodeURIComponent(txt), '_blank'), 900);
+  }
+</script>
+</body>
+</html>
